@@ -1,0 +1,11 @@
+@LIT_SITE_CFG_IN_HEADER@
+
+config.llvm_tools_dir = lit_config.substitute("@LLVM_TOOLS_DIR@")
+config.mlir_obj_dir = "@MLIR_BINARY_DIR@"
+config.prediction_obj_root = "@INSTRUMENT_BINARY_DIR@"
+config.llvm_shlib_ext = "@SHLIBEXT@"
+
+import lit.llvm
+lit.llvm.initialize(lit_config, config)
+
+lit_config.load_config(config, "@INSTRUMENT_SOURCE_DIR@/tests/lit.cfg.py")

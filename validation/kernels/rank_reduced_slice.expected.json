@@ -1,0 +1,50 @@
+{
+  "schema": "validation.expected/v1",
+  "kernel": "rank_reduced_slice.mlir",
+  "prediction_options": {
+    "follow_slice_chain": true
+  },
+  "rule": "Assumed layout = row-major strides over the slice-chain root with dropped dims removed. Root 4x32x64 has strides [2048,64,1]; dropping dim 2 leaves [2048,64], so an identity map over 4x32 has coeff(d1) = 64 (non-contiguous).",
+  "ops": [
+    {
+      "loc": "loc(\"rank_reduced_slice.op\")",
+      "op_name": "linalg.generic",
+      "iterator_types": ["parallel", "parallel"],
+      "innermost_dim": 1,
+      "soda_intensity": 128,
+      "soda_derivation": "1 arith op (addf) x loop extents 4*32 = 128",
+      "operands": [
+        {
+          "operand_number": 0,
+          "tag": "slice_A_4x32",
+          "role": "ins",
+          "shape": [4, 32],
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "layout_source": "slice-chain-root",
+          "root_shape": [4, 32, 64],
+          "chain_depth": 1,
+          "assumed_strides": [2048, 64],
+          "iteration_coeffs": [2048, 64],
+          "innermost_coeff": 64,
+          "verdict": "non-contiguous",
+          "derivation": "rank-reducing slice [4,32,1] of 4x32x64 drops dim 2: strides [2048,64], offset 2048*d0 + 64*d1, coeff(d1) = 64"
+        },
+        {
+          "operand_number": 1,
+          "tag": "out_C_4x32",
+          "role": "outs",
+          "shape": [4, 32],
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "layout_source": "operand-shape",
+          "root_shape": [4, 32],
+          "chain_depth": 0,
+          "assumed_strides": [32, 1],
+          "iteration_coeffs": [32, 1],
+          "innermost_coeff": 1,
+          "verdict": "contiguous",
+          "derivation": "unsliced 4x32 output: strides [32,1], offset 32*d0 + 1*d1, coeff(d1) = 1"
+        }
+      ]
+    }
+  ]
+}

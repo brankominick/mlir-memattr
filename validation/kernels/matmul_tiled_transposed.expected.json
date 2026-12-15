@@ -1,0 +1,65 @@
+{
+  "schema": "validation.expected/v1",
+  "kernel": "matmul_tiled_transposed.mlir",
+  "prediction_options": {
+    "follow_slice_chain": true
+  },
+  "rule": "Assumed layout = row-major strides over the root of each operand's tensor.extract_slice chain, times each slice's static strides. Composed offset = sum of stride[i] * (map result i). innermost_coeff = coefficient of the last iteration dim: 1 contiguous, 0 invariant, any other static value non-contiguous.",
+  "ops": [
+    {
+      "loc": "loc(\"matmul_tiled_transposed.mm\")",
+      "op_name": "linalg.matmul",
+      "iterator_types": ["parallel", "parallel", "reduction"],
+      "innermost_dim": 2,
+      "soda_intensity": 98304,
+      "soda_derivation": "2 arith ops (mulf, addf) x loop extents of the inner op m=16, n=24, k=128: 2*16*24*128",
+      "operands": [
+        {
+          "operand_number": 0,
+          "tag": "tile.lhsT_128x16",
+          "role": "ins",
+          "shape": [128, 16],
+          "indexing_map": "(d0, d1, d2) -> (d2, d0)",
+          "layout_source": "slice-chain-root",
+          "root_shape": [128, 64],
+          "chain_depth": 1,
+          "assumed_strides": [64, 1],
+          "iteration_coeffs": [1, 0, 64],
+          "innermost_coeff": 64,
+          "verdict": "non-contiguous",
+          "derivation": "slice [128,16] step [1,1] of the 128x64 argument: strides [64*1,1*1] = [64,1]; (k,m): offset 64*k + 1*m, coeff(k) = 64"
+        },
+        {
+          "operand_number": 1,
+          "tag": "tile.rhs_128x24",
+          "role": "ins",
+          "shape": [128, 24],
+          "indexing_map": "(d0, d1, d2) -> (d2, d1)",
+          "layout_source": "slice-chain-root",
+          "root_shape": [128, 96],
+          "chain_depth": 1,
+          "assumed_strides": [96, 1],
+          "iteration_coeffs": [0, 1, 96],
+          "innermost_coeff": 96,
+          "verdict": "non-contiguous",
+          "derivation": "slice [128,24] step [1,1] of the 128x96 argument: strides [96,1]; (k,n): offset 96*k + 1*n, coeff(k) = 96"
+        },
+        {
+          "operand_number": 2,
+          "tag": "tile.out_16x24",
+          "role": "outs",
+          "shape": [16, 24],
+          "indexing_map": "(d0, d1, d2) -> (d0, d1)",
+          "layout_source": "slice-chain-root",
+          "root_shape": [64, 96],
+          "chain_depth": 1,
+          "assumed_strides": [96, 1],
+          "iteration_coeffs": [96, 1, 0],
+          "innermost_coeff": 0,
+          "verdict": "invariant",
+          "derivation": "slice [16,24] step [1,1] of the 64x96 loop-carried tensor (a block argument, so the chain root): strides [96,1]; (m,n): offset 96*m + 1*n, k absent so coeff(k) = 0"
+        }
+      ]
+    }
+  ]
+}

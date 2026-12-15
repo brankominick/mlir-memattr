@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlir-memattr-pipeline"
+version = "0.1.0"
+description = "Outcome pipeline specification and pass-statistics parser for mlir-memattr"
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML==6.0.2",
+]
+
+[tool.setuptools]
+packages = ["pipeline"]
+
+[tool.setuptools.package-data]
+pipeline = ["options.yaml"]

@@ -1,0 +1,10 @@
+*.swp
+*.DS_Store
+*.tmp
+tmp/
+build/
+.cache/
+*.egg-info/
+.vscode/*
+.venv/
+__pycache__/

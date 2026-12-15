@@ -1,0 +1,56 @@
+{
+  "schema": "validation.expected/v1",
+  "kernel": "matmul_plain.mlir",
+  "prediction_options": {
+    "follow_slice_chain": false
+  },
+  "rule": "Assumed layout = row-major strides over the operand's own shape. Composed offset = sum of stride[i] * (map result i). innermost_coeff = coefficient of the last iteration dim: 1 contiguous, 0 invariant, any other static value non-contiguous.",
+  "ops": [
+    {
+      "loc": "loc(\"matmul_plain.mm\")",
+      "op_name": "linalg.matmul",
+      "iterator_types": ["parallel", "parallel", "reduction"],
+      "innermost_dim": 2,
+      "soda_intensity": 1572864,
+      "soda_derivation": "2 arith ops (mulf, addf) x loop extents m=64, n=96, k=128: 2*64*96*128",
+      "operands": [
+        {
+          "operand_number": 0,
+          "tag": "lhs_A_64x128",
+          "role": "ins",
+          "shape": [64, 128],
+          "indexing_map": "(d0, d1, d2) -> (d0, d2)",
+          "assumed_strides": [128, 1],
+          "iteration_coeffs": [128, 0, 1],
+          "innermost_coeff": 1,
+          "verdict": "contiguous",
+          "derivation": "(m,k) over 64x128: strides [128,1], offset 128*m + 1*k, coeff(k) = 1"
+        },
+        {
+          "operand_number": 1,
+          "tag": "rhs_B_128x96",
+          "role": "ins",
+          "shape": [128, 96],
+          "indexing_map": "(d0, d1, d2) -> (d2, d1)",
+          "assumed_strides": [96, 1],
+          "iteration_coeffs": [0, 1, 96],
+          "innermost_coeff": 96,
+          "verdict": "non-contiguous",
+          "derivation": "(k,n) over 128x96: strides [96,1], offset 96*k + 1*n, coeff(k) = 96"
+        },
+        {
+          "operand_number": 2,
+          "tag": "out_C_64x96",
+          "role": "outs",
+          "shape": [64, 96],
+          "indexing_map": "(d0, d1, d2) -> (d0, d1)",
+          "assumed_strides": [96, 1],
+          "iteration_coeffs": [96, 1, 0],
+          "innermost_coeff": 0,
+          "verdict": "invariant",
+          "derivation": "(m,n) over 64x96: strides [96,1], offset 96*m + 1*n, k absent so coeff(k) = 0"
+        }
+      ]
+    }
+  ]
+}
