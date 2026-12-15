@@ -1,0 +1,166 @@
+{
+  "schema": "validation.linkage/v1",
+  "run": "20261215T015432Z-generic_transpose_add-default",
+  "layout": "default",
+  "records": [
+    {
+      "op_loc": "loc(\"generic_transpose_add.op\")",
+      "operand_number": 0,
+      "tag": "in_A_96x64",
+      "role": "ins",
+      "indexing_map": "(d0, d1) -> (d1, d0)",
+      "innermost_dim": 1,
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "prediction_assumed_strides": [
+        64,
+        1
+      ],
+      "prediction_iteration_coeffs": [
+        1,
+        64
+      ],
+      "analysis_only_found": true,
+      "full_found": true,
+      "analysis_only_inplace": "true",
+      "analysis_only_root": {
+        "kind": "argument",
+        "detail": "0",
+        "chain": [
+          "linalg.generic#0=true",
+          "argument 0"
+        ]
+      },
+      "full_root": {
+        "kind": "argument",
+        "detail": "0",
+        "chain": [
+          "linalg.generic#0",
+          "argument 0"
+        ]
+      },
+      "outcome_type": "memref<96x64xf32, strided<[?, ?], offset: ?>>",
+      "outcome_strides": [
+        null,
+        null
+      ],
+      "realized_iteration_coeffs": [
+        null,
+        null
+      ],
+      "realized_coeff": null,
+      "realized_verdict": "indeterminate",
+      "layout_informative": false,
+      "scoring_status": "not-scored",
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "resolution": "indeterminate"
+    },
+    {
+      "op_loc": "loc(\"generic_transpose_add.op\")",
+      "operand_number": 1,
+      "tag": "in_B_64x96",
+      "role": "ins",
+      "indexing_map": "(d0, d1) -> (d0, d1)",
+      "innermost_dim": 1,
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "prediction_assumed_strides": [
+        96,
+        1
+      ],
+      "prediction_iteration_coeffs": [
+        96,
+        1
+      ],
+      "analysis_only_found": true,
+      "full_found": true,
+      "analysis_only_inplace": "true",
+      "analysis_only_root": {
+        "kind": "argument",
+        "detail": "1",
+        "chain": [
+          "linalg.generic#1=true",
+          "argument 1"
+        ]
+      },
+      "full_root": {
+        "kind": "argument",
+        "detail": "1",
+        "chain": [
+          "linalg.generic#1",
+          "argument 1"
+        ]
+      },
+      "outcome_type": "memref<64x96xf32, strided<[?, ?], offset: ?>>",
+      "outcome_strides": [
+        null,
+        null
+      ],
+      "realized_iteration_coeffs": [
+        null,
+        null
+      ],
+      "realized_coeff": null,
+      "realized_verdict": "indeterminate",
+      "layout_informative": false,
+      "scoring_status": "not-scored",
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "resolution": null
+    },
+    {
+      "op_loc": "loc(\"generic_transpose_add.op\")",
+      "operand_number": 2,
+      "tag": "out_C_64x96",
+      "role": "outs",
+      "indexing_map": "(d0, d1) -> (d0, d1)",
+      "innermost_dim": 1,
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "prediction_assumed_strides": [
+        96,
+        1
+      ],
+      "prediction_iteration_coeffs": [
+        96,
+        1
+      ],
+      "analysis_only_found": true,
+      "full_found": true,
+      "analysis_only_inplace": "true",
+      "analysis_only_root": {
+        "kind": "argument",
+        "detail": "2",
+        "chain": [
+          "linalg.generic#2=true",
+          "argument 2"
+        ]
+      },
+      "full_root": {
+        "kind": "argument",
+        "detail": "2",
+        "chain": [
+          "linalg.generic#2",
+          "argument 2"
+        ]
+      },
+      "outcome_type": "memref<64x96xf32, strided<[?, ?], offset: ?>>",
+      "outcome_strides": [
+        null,
+        null
+      ],
+      "realized_iteration_coeffs": [
+        null,
+        null
+      ],
+      "realized_coeff": null,
+      "realized_verdict": "indeterminate",
+      "layout_informative": false,
+      "scoring_status": "not-scored",
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "resolution": null
+    }
+  ]
+}

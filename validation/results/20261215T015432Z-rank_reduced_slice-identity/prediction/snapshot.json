@@ -1,0 +1,92 @@
+{
+  "assumed_layout": "row-major-identity",
+  "assumed_layout_note": "Contiguity = layout o indexing_map. At Linalg-on-tensors only the indexing map exists; the assumed layout is an assumption, not a measurement. Verdicts are valid conditional on the bufferizer choosing this layout.",
+  "follow_slice_chain": true,
+  "input": "<stdin-or-file>",
+  "ops": [
+    {
+      "innermost_dim": 1,
+      "innermost_is_reduction": false,
+      "iterator_types": [
+        "parallel",
+        "parallel"
+      ],
+      "loc": "loc(\"rank_reduced_slice.op\")",
+      "num_loops": 2,
+      "op_name": "linalg.generic",
+      "operands": [
+        {
+          "assumed_strides": [
+            2048,
+            64
+          ],
+          "chain_depth": 1,
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "innermost_coeff": 64,
+          "iteration_coeffs": [
+            2048,
+            64
+          ],
+          "layout_source": "slice-chain-root",
+          "offset_expr": "2048*d0 + 64*d1",
+          "operand_number": 0,
+          "role": "ins",
+          "root_shape": [
+            4,
+            32,
+            64
+          ],
+          "shape": [
+            4,
+            32
+          ],
+          "tag": "slice_A_4x32",
+          "verdict": "non-contiguous"
+        },
+        {
+          "assumed_strides": [
+            32,
+            1
+          ],
+          "chain_depth": 0,
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "innermost_coeff": 1,
+          "iteration_coeffs": [
+            32,
+            1
+          ],
+          "layout_source": "operand-shape",
+          "offset_expr": "32*d0 + 1*d1",
+          "operand_number": 1,
+          "role": "outs",
+          "root_shape": [
+            4,
+            32
+          ],
+          "shape": [
+            4,
+            32
+          ],
+          "tag": "out_C_4x32",
+          "verdict": "contiguous"
+        }
+      ],
+      "soda_baseline": {
+        "citation": "Agostini et al., ICCAD 2022, section 3.1",
+        "counted_ops": [
+          "arith.addf"
+        ],
+        "formula": "A = innermost_arith_ops * product(loop_extents)",
+        "innermost_arith_ops": 1,
+        "intensity": 128,
+        "loop_extents": [
+          4,
+          32
+        ],
+        "memory_term": null,
+        "num_loops": 2
+      }
+    }
+  ],
+  "schema": "prediction.snapshot/v2"
+}

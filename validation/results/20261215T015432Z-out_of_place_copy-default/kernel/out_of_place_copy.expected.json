@@ -1,0 +1,44 @@
+{
+  "schema": "validation.expected/v1",
+  "kernel": "out_of_place_copy.mlir",
+  "prediction_options": {
+    "follow_slice_chain": false
+  },
+  "rule": "Assumed layout = row-major strides over the operand's own shape. Operand 1 is non-contiguous ((i,j)->(j,i) over 32x16: coeff(j)=16) and exercises One-Shot Bufferize's out-of-place inserted-copy resolution.",
+  "ops": [
+    {
+      "loc": "loc(\"out_of_place_copy.op\")",
+      "op_name": "linalg.generic",
+      "iterator_types": ["parallel", "parallel"],
+      "innermost_dim": 1,
+      "soda_intensity": 512,
+      "soda_derivation": "1 arith op (addf) x loop extents 16*32 = 512",
+      "operands": [
+        {
+          "operand_number": 0,
+          "tag": "in_A_16x32",
+          "role": "ins",
+          "shape": [16, 32],
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "assumed_strides": [32, 1],
+          "iteration_coeffs": [32, 1],
+          "innermost_coeff": 1,
+          "verdict": "contiguous",
+          "derivation": "(i,j) over 16x32: strides [32,1], offset 32*i + 1*j, coeff(j) = 1"
+        },
+        {
+          "operand_number": 1,
+          "tag": "out_C_32x16",
+          "role": "outs",
+          "shape": [32, 16],
+          "indexing_map": "(d0, d1) -> (d1, d0)",
+          "assumed_strides": [16, 1],
+          "iteration_coeffs": [1, 16],
+          "innermost_coeff": 16,
+          "verdict": "non-contiguous",
+          "derivation": "(j,i) over 32x16: strides [16,1], offset 1*i + 16*j, coeff(j) = 16"
+        }
+      ]
+    }
+  ]
+}

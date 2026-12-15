@@ -1,0 +1,8 @@
+===-------------------------------------------------------------------------===
+                         ... Pass statistics report ...
+===-------------------------------------------------------------------------===
+  OneShotBufferizePass
+    (S) 0 num-buffer-alloc        - Number of buffer allocations
+    (S) 4 num-tensor-in-place     - Number of in-place tensor OpOperands
+    (S) 0 num-tensor-out-of-place - Number of out-of-place tensor OpOperands
+

@@ -1,0 +1,8 @@
+/Users/brian/dev/mlir-memattr/build/bin/prediction-opt
+prediction/inputs/frozen.mlir
+-contiguity-snapshot=snapshot-file=prediction/snapshot.json
+--mlir-print-op-generic
+--mlir-print-debuginfo
+--mlir-print-local-scope
+-o
+prediction/echo.mlir

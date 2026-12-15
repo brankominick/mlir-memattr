@@ -1,0 +1,99 @@
+{
+  "assumed_layout": "row-major-identity",
+  "assumed_layout_note": "Contiguity = layout o indexing_map. At Linalg-on-tensors only the indexing map exists; the assumed layout is an assumption, not a measurement. Verdicts are valid conditional on the bufferizer choosing this layout.",
+  "input": "<stdin-or-file>",
+  "ops": [
+    {
+      "innermost_dim": 1,
+      "innermost_is_reduction": false,
+      "iterator_types": [
+        "parallel",
+        "parallel"
+      ],
+      "loc": "loc(\"generic_transpose_add.op\")",
+      "num_loops": 2,
+      "op_name": "linalg.generic",
+      "operands": [
+        {
+          "assumed_strides": [
+            64,
+            1
+          ],
+          "indexing_map": "(d0, d1) -> (d1, d0)",
+          "innermost_coeff": 64,
+          "iteration_coeffs": [
+            1,
+            64
+          ],
+          "offset_expr": "1*d0 + 64*d1",
+          "operand_number": 0,
+          "role": "ins",
+          "shape": [
+            96,
+            64
+          ],
+          "tag": "in_A_96x64",
+          "verdict": "non-contiguous"
+        },
+        {
+          "assumed_strides": [
+            96,
+            1
+          ],
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "innermost_coeff": 1,
+          "iteration_coeffs": [
+            96,
+            1
+          ],
+          "offset_expr": "96*d0 + 1*d1",
+          "operand_number": 1,
+          "role": "ins",
+          "shape": [
+            64,
+            96
+          ],
+          "tag": "in_B_64x96",
+          "verdict": "contiguous"
+        },
+        {
+          "assumed_strides": [
+            96,
+            1
+          ],
+          "indexing_map": "(d0, d1) -> (d0, d1)",
+          "innermost_coeff": 1,
+          "iteration_coeffs": [
+            96,
+            1
+          ],
+          "offset_expr": "96*d0 + 1*d1",
+          "operand_number": 2,
+          "role": "outs",
+          "shape": [
+            64,
+            96
+          ],
+          "tag": "out_C_64x96",
+          "verdict": "contiguous"
+        }
+      ],
+      "soda_baseline": {
+        "citation": "Agostini et al., ICCAD 2022, section 3.1",
+        "counted_ops": [
+          "arith.addf"
+        ],
+        "formula": "A = innermost_arith_ops * product(loop_extents)",
+        "innermost_arith_ops": 1,
+        "intensity": 6144,
+        "loop_extents": [
+          64,
+          96
+        ],
+        "memory_term": null,
+        "num_loops": 2
+      }
+    }
+  ],
+  "schema": "prediction.snapshot/v1"
+}

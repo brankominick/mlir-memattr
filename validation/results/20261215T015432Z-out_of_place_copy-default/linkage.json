@@ -1,0 +1,112 @@
+{
+  "schema": "validation.linkage/v1",
+  "run": "20261215T015432Z-out_of_place_copy-default",
+  "layout": "default",
+  "records": [
+    {
+      "op_loc": "loc(\"out_of_place_copy.op\")",
+      "operand_number": 0,
+      "tag": "in_A_16x32",
+      "role": "ins",
+      "indexing_map": "(d0, d1) -> (d0, d1)",
+      "innermost_dim": 1,
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "prediction_assumed_strides": [
+        32,
+        1
+      ],
+      "prediction_iteration_coeffs": [
+        32,
+        1
+      ],
+      "analysis_only_found": true,
+      "full_found": true,
+      "analysis_only_inplace": "true",
+      "analysis_only_root": {
+        "kind": "argument",
+        "detail": "0",
+        "chain": [
+          "linalg.generic#0=true",
+          "argument 0"
+        ]
+      },
+      "full_root": {
+        "kind": "argument",
+        "detail": "0",
+        "chain": [
+          "linalg.generic#0",
+          "argument 0"
+        ]
+      },
+      "outcome_type": "memref<16x32xf32, strided<[?, ?], offset: ?>>",
+      "outcome_strides": [
+        null,
+        null
+      ],
+      "realized_iteration_coeffs": [
+        null,
+        null
+      ],
+      "realized_coeff": null,
+      "realized_verdict": "indeterminate",
+      "layout_informative": false,
+      "scoring_status": "not-scored",
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "resolution": null
+    },
+    {
+      "op_loc": "loc(\"out_of_place_copy.op\")",
+      "operand_number": 1,
+      "tag": "out_C_32x16",
+      "role": "outs",
+      "indexing_map": "(d0, d1) -> (d1, d0)",
+      "innermost_dim": 1,
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 16,
+      "prediction_assumed_strides": [
+        16,
+        1
+      ],
+      "prediction_iteration_coeffs": [
+        1,
+        16
+      ],
+      "analysis_only_found": true,
+      "full_found": true,
+      "analysis_only_inplace": "false",
+      "analysis_only_root": {
+        "kind": "new-buffer",
+        "detail": "linalg.generic operand 1 is false",
+        "chain": [
+          "linalg.generic#1=false"
+        ]
+      },
+      "full_root": {
+        "kind": "new-buffer",
+        "detail": "memref.alloc",
+        "chain": [
+          "linalg.generic#1",
+          "memref.alloc"
+        ]
+      },
+      "outcome_type": "memref<32x16xf32>",
+      "outcome_strides": [
+        16,
+        1
+      ],
+      "realized_iteration_coeffs": [
+        1,
+        16
+      ],
+      "realized_coeff": 16,
+      "realized_verdict": "non-contiguous",
+      "layout_informative": true,
+      "scoring_status": "scored",
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "resolution": "inserted-copy"
+    }
+  ]
+}

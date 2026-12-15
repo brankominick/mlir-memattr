@@ -1,0 +1,327 @@
+{
+  "schema": "validation.checks/v1",
+  "run": "20261215T015432Z-matmul_plain-default",
+  "passed": true,
+  "results": [
+    {
+      "check": "pin_consistent",
+      "item": "pin",
+      "verdict": "PASS",
+      "evidence": [
+        "options.yaml pin.commit 4434dabb69916856b824f68a64b029c67175e532; toolpaths.LLVM_PIN_COMMIT 4434dabb69916856b824f68a64b029c67175e532"
+      ],
+      "failures": []
+    },
+    {
+      "check": "pin_consistent.negative_control",
+      "item": "pin",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: options.yaml records a different commit",
+        "the check failed as it should: pipeline/options.yaml pin.commit differs from toolpaths.LLVM_PIN_COMMIT"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_matches_expected",
+      "item": "expected",
+      "verdict": "PASS",
+      "evidence": [
+        "loc(\"matmul_plain.mm\") operand 0 (lhs_A_64x128): contiguous, innermost coeff 1",
+        "loc(\"matmul_plain.mm\") operand 1 (rhs_B_128x96): non-contiguous, innermost coeff 96",
+        "loc(\"matmul_plain.mm\") operand 2 (out_C_64x96): invariant, innermost coeff 0"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_matches_expected.negative_control",
+      "item": "expected",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: one expected verdict changed",
+        "the check failed as it should: loc(\"matmul_plain.mm\") operand 0 verdict: 'contiguous'; expected 'non-contiguous'"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_separate_invocation",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "prediction: /Users/brian/dev/mlir-memattr/build/bin/prediction-opt, own invocations for snapshot and roundtrip; outcome: /Users/brian/dev/llvm-project/build/bin/mlir-opt, one invocation per run"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_separate_invocation.negative_control",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: the snapshot invocation also asks for -one-shot-bufferize",
+        "the check failed as it should: snapshot invocation mentions bufferization: ['-one-shot-bufferize']"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_refuses_bufferization",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "prediction-opt - -one-shot-bufferize -o - -> exit 1"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_refuses_bufferization.negative_control",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: the same probe, recorded against stock mlir-opt",
+        "the check failed as it should: exit 0: the binary accepted a bufferization pass (+2 more)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_inputs_disjoint_from_outcome",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "input set ['prediction/inputs/frozen.mlir']; every path in both argvs is under prediction/"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_inputs_disjoint_from_outcome.negative_control",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: the snapshot invocation reads outcome/full.mlir",
+        "the check failed as it should: snapshot reads outcome/full.mlir, which prediction/inputs.txt does not list (+1 more)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_sealed_during_prediction_run",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "outcome/ existed before the prediction ran: False; after it exited: False"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_sealed_during_prediction_run.negative_control",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: outcome/ recorded as present while the prediction ran",
+        "the check failed as it should: the outcome directory existed while the prediction ran"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_read_only",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "prediction input sha256 before f50b60e008faca045828b1c952182f9705d6ddfc8271eda8b4e1abcf95af8ecd, after f50b60e008faca045828b1c952182f9705d6ddfc8271eda8b4e1abcf95af8ecd; frozen.mlir f50b60e008faca045828b1c952182f9705d6ddfc8271eda8b4e1abcf95af8ecd",
+        "echo.mlir == roundtrip.mlir (1241 bytes)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_read_only.negative_control",
+      "item": "1",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: a verdict attribute injected into echo.mlir",
+        "the check failed as it should: echo.mlir and roundtrip.mlir differ from byte 898: the snapshot pass changed the IR"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_readouts_present",
+      "item": "2",
+      "verdict": "PASS",
+      "evidence": [
+        "analysis-only statistics: {'num-tensor-in-place': 4, 'num-tensor-out-of-place': 0, 'num-buffer-alloc': 0}",
+        "full statistics: {'num-tensor-in-place': 4, 'num-tensor-out-of-place': 0, 'num-buffer-alloc': 0}",
+        "analysis-only loc(\"matmul_plain.mm\"): __inplace_operands_attr__ = ['true', 'true', 'true']",
+        "full loc(\"matmul_plain.mm\"): ['memref<64x128xf32, strided<[?, ?], offset: ?>>', 'memref<128x96xf32, strided<[?, ?], offset: ?>>', 'memref<64x96xf32, strided<[?, ?], offset: ?>>']"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_readouts_present.negative_control",
+      "item": "2",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: __inplace_operands_attr__ removed from the analysis-only output",
+        "the check failed as it should: analysis-only loc(\"matmul_plain.mm\"): no __inplace_operands_attr__"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_options_differ_only_by_delta",
+      "item": "3",
+      "verdict": "PASS",
+      "evidence": [
+        "full: 'bufferize-function-boundaries'; analysis-only adds ['test-analysis-only']"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_options_differ_only_by_delta.negative_control",
+      "item": "3",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: an extra option in the analysis-only run",
+        "the check failed as it should: analysis-only options ['bufferize-function-boundaries', 'test-analysis-only', 'print-conflicts'] are not the full options ['bufferize-function-boundaries'] plus the delta ['test-analysis-only'] (+1 more)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_runs_agree",
+      "item": "3",
+      "verdict": "PASS",
+      "evidence": [
+        "lhs_A_64x128: analysis-only argument 0 via ['linalg.matmul#0=true', 'argument 0']; full argument 0 via ['linalg.matmul#0', 'argument 0']",
+        "rhs_B_128x96: analysis-only argument 1 via ['linalg.matmul#1=true', 'argument 1']; full argument 1 via ['linalg.matmul#1', 'argument 1']",
+        "out_C_64x96: analysis-only argument 2 via ['linalg.matmul#2=true', 'argument 2']; full argument 2 via ['linalg.matmul#2', 'argument 2']"
+      ],
+      "failures": []
+    },
+    {
+      "check": "outcome_runs_agree.negative_control",
+      "item": "3",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: the first in-place decision on the tagged op flipped to false",
+        "the check failed as it should: lhs_A_64x128: analysis-only decides ('new-buffer',), full realizes ('argument', '0')"
+      ],
+      "failures": []
+    },
+    {
+      "check": "join_consistent",
+      "item": "4",
+      "verdict": "PASS",
+      "evidence": [
+        "loc(\"matmul_plain.mm\"): tags ['lhs_A_64x128', 'rhs_B_128x96', 'out_C_64x96'] found by attribute in ['frozen', 'analysis_only', 'full']",
+        "frozen loc(\"matmul_plain.mm\"): structural match (role, shape, map) agrees",
+        "analysis_only loc(\"matmul_plain.mm\"): structural match (role, shape, map) agrees",
+        "full loc(\"matmul_plain.mm\"): structural match (role, shape, map) agrees"
+      ],
+      "failures": []
+    },
+    {
+      "check": "join_consistent.negative_control",
+      "item": "4",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: operands 0 and 1 mis-joined (swapped)",
+        "the check failed as it should: frozen loc(\"matmul_plain.mm\") operand 0 -> 1: tag 'rhs_B_128x96' != snapshot 'lhs_A_64x128' (+20 more)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "dynamic_stride_routing",
+      "item": "5",
+      "verdict": "PASS",
+      "evidence": [
+        "layout default: 2 of 3 joined operands indeterminate",
+        "lhs_A_64x128: memref<64x128xf32, strided<[?, ?], offset: ?>> -> indeterminate",
+        "rhs_B_128x96: memref<128x96xf32, strided<[?, ?], offset: ?>> -> indeterminate",
+        "out_C_64x96: memref<64x96xf32, strided<[?, ?], offset: ?>> -> invariant (coeff 0)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "dynamic_stride_routing.negative_control",
+      "item": "5",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: one operand given a fully dynamic layout but left scored",
+        "the check failed as it should: lhs_A_64x128: scored although its innermost coefficient reads a dynamic stride (memref<64x128xf32, strided<[?, ?], offset: ?>>)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "pipeline_freeze",
+      "item": "6",
+      "verdict": "PASS",
+      "evidence": [
+        "pre-bufferization pipeline 'builtin.module(canonicalize,cse)'",
+        "prediction and both outcome runs read frozen.mlir, sha256 f50b60e008faca045828b1c952182f9705d6ddfc8271eda8b4e1abcf95af8ecd",
+        "every linalg op in frozen.mlir is in the snapshot with the same operands and maps (1 op(s))"
+      ],
+      "failures": []
+    },
+    {
+      "check": "pipeline_freeze.negative_control",
+      "item": "6",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: the snapshot's first operand map transposed, as if folded between the runs",
+        "the check failed as it should: loc(\"matmul_plain.mm\") operand 0: frozen.mlir ('lhs_A_64x128', 'ins', [64, 128], '(d0, d1, d2) -> (d0, d2)'), snapshot ('lhs_A_64x128', 'ins', [64, 128], '(d0, d1, d2) -> (d2, d0)')"
+      ],
+      "failures": []
+    },
+    {
+      "check": "slice_operands_use_slice_chain",
+      "item": "7",
+      "verdict": "PASS",
+      "evidence": [
+        "operands fed by tensor.extract_slice: none; prediction ran map-only"
+      ],
+      "failures": []
+    },
+    {
+      "check": "slice_operands_use_slice_chain.negative_control",
+      "item": "7",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: a map-only prediction on an operand fed by tensor.extract_slice",
+        "the check failed as it should: map-only prediction on operands fed by tensor.extract_slice: [('loc(\"matmul_plain.mm\")', 0)]"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_matches_realized",
+      "item": "8",
+      "verdict": "PASS",
+      "evidence": [
+        "1 scored operand(s) (0 layout-informative), 0 disagreement(s), 0 model-error(s)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "prediction_matches_realized.negative_control",
+      "item": "8",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: a scored operand's realized coefficient perturbed to disagree with prediction",
+        "the check failed as it should: out_C_64x96: predicted coeff 0 != realized coeff 1 (+1 more)"
+      ],
+      "failures": []
+    },
+    {
+      "check": "attrib_opt_consistent",
+      "item": "9",
+      "verdict": "PASS",
+      "evidence": [
+        "attrib-opt probe stats match stock mlir-opt ({'num-tensor-in-place': 4, 'num-tensor-out-of-place': 0, 'num-buffer-alloc': 0}); 1 op(s) match prediction-opt"
+      ],
+      "failures": []
+    },
+    {
+      "check": "attrib_opt_consistent.negative_control",
+      "item": "9",
+      "verdict": "PASS",
+      "evidence": [
+        "violation: attrib-opt probe num_buffer_alloc incremented by 1 relative to stock mlir-opt",
+        "the check failed as it should: attrib probe num_buffer_alloc=1 != stock num-buffer-alloc=0"
+      ],
+      "failures": []
+    }
+  ]
+}

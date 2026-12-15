@@ -1,0 +1,161 @@
+{
+  "schema": "validation.manifest/v1",
+  "timestamp_utc": "20261215T015432Z",
+  "repo": {
+    "commit": "ffe1f39230fd0d6a78e0aeee8d2dbd0979fd0d74",
+    "tag": null,
+    "dirty": false
+  },
+  "kernel": {
+    "name": "matmul_transposed.mlir",
+    "source": "validation/kernels/matmul_transposed.mlir",
+    "sha256": "1e98357ad4fb3cf18e15a5e81233a4e997249addf1fec45075f4f401941b6a14",
+    "expected": "validation/kernels/matmul_transposed.expected.json",
+    "expected_sha256": "50a8324795b3b0c7f48e5c63b5d5d369044918aea8538a4754b68fc2f4a171b7"
+  },
+  "layout": "default",
+  "pin": {
+    "options_yaml": "4434dabb69916856b824f68a64b029c67175e532",
+    "toolpaths": "4434dabb69916856b824f68a64b029c67175e532"
+  },
+  "options_yaml": {
+    "path": "pipeline/options.yaml",
+    "sha256": "61c5526017a9ad68d8a64a3bd4b55e445663f7c44ed5170f6d9286b28c4de776"
+  },
+  "tools": {
+    "prediction-opt": {
+      "path": "/Users/brian/dev/mlir-memattr/build/bin/prediction-opt",
+      "sha256": "fdc94f866a24e1dcfe5f9a4ccc125d4c16a936afa9ed24ab9df185590386c6bf"
+    },
+    "attrib-opt": {
+      "path": "/Users/brian/dev/mlir-memattr/build/bin/attrib-opt",
+      "sha256": "70723cc1ef71171c00ff834628ab1a21eee53c2e7934559ed78e392c8f75977f"
+    },
+    "mlir-opt": {
+      "path": "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+      "sha256": "713a03e06f1ec69de99ff32ace94c50fe2161c3cd1c88e3d613e0de25d5d09fd"
+    }
+  },
+  "working_directory": "the run directory; paths in argv are relative to it",
+  "pre_bufferization": {
+    "pipeline": "builtin.module(canonicalize,cse)",
+    "argv": [
+      "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+      "kernel/matmul_transposed.mlir",
+      "--pass-pipeline=builtin.module(canonicalize,cse)",
+      "--mlir-print-op-generic",
+      "--mlir-print-debuginfo",
+      "--mlir-print-local-scope",
+      "-o",
+      "frozen.mlir"
+    ],
+    "exit_code": 0
+  },
+  "frozen_sha256": "43d1ba004bbb64738855fc1a393f9fe276f524a9dc84f1b57b0497390825f74d",
+  "prediction": {
+    "argv": [
+      "/Users/brian/dev/mlir-memattr/build/bin/prediction-opt",
+      "prediction/inputs/frozen.mlir",
+      "-contiguity-snapshot=snapshot-file=prediction/snapshot.json",
+      "--mlir-print-op-generic",
+      "--mlir-print-debuginfo",
+      "--mlir-print-local-scope",
+      "-o",
+      "prediction/echo.mlir"
+    ],
+    "exit_code": 0,
+    "roundtrip_argv": [
+      "/Users/brian/dev/mlir-memattr/build/bin/prediction-opt",
+      "prediction/inputs/frozen.mlir",
+      "--mlir-print-op-generic",
+      "--mlir-print-debuginfo",
+      "--mlir-print-local-scope",
+      "-o",
+      "prediction/roundtrip.mlir"
+    ],
+    "roundtrip_exit_code": 0,
+    "options": {
+      "follow_slice_chain": false
+    },
+    "input_sha256_before": "43d1ba004bbb64738855fc1a393f9fe276f524a9dc84f1b57b0497390825f74d",
+    "input_sha256_after": "43d1ba004bbb64738855fc1a393f9fe276f524a9dc84f1b57b0497390825f74d",
+    "outcome_dir_present": {
+      "before": false,
+      "after": false
+    }
+  },
+  "outcome": {
+    "output_dir": "outcome",
+    "analysis_only_input_sha256": "43d1ba004bbb64738855fc1a393f9fe276f524a9dc84f1b57b0497390825f74d",
+    "analysis_only_argv": [
+      "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+      "frozen.mlir",
+      "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries test-analysis-only})",
+      "-mlir-pass-statistics",
+      "-mlir-pass-statistics-display=list",
+      "--mlir-print-op-generic",
+      "--mlir-print-debuginfo",
+      "--mlir-print-local-scope",
+      "-o",
+      "outcome/analysis-only.mlir"
+    ],
+    "analysis_only_exit_code": 0,
+    "full_input_sha256": "43d1ba004bbb64738855fc1a393f9fe276f524a9dc84f1b57b0497390825f74d",
+    "full_argv": [
+      "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+      "frozen.mlir",
+      "--pass-pipeline=builtin.module(one-shot-bufferize{bufferize-function-boundaries})",
+      "-mlir-pass-statistics",
+      "-mlir-pass-statistics-display=list",
+      "--mlir-print-op-generic",
+      "--mlir-print-debuginfo",
+      "--mlir-print-local-scope",
+      "-o",
+      "outcome/full.mlir"
+    ],
+    "full_exit_code": 0
+  },
+  "attrib": {
+    "argv": [
+      "/Users/brian/dev/mlir-memattr/build/bin/attrib-opt",
+      "frozen.mlir",
+      "--pass-pipeline=builtin.module(cse)",
+      "--attrib-probe=true",
+      "--attrib-probe-pipeline=one-shot-bufferize{bufferize-function-boundaries}",
+      "--attrib-follow-slice-chain=false",
+      "--attrib-out=attrib/records.jsonl",
+      "--mlir-print-op-generic",
+      "--mlir-print-debuginfo",
+      "--mlir-print-local-scope",
+      "-o",
+      "attrib/out.mlir"
+    ],
+    "exit_code": 0,
+    "follow_slice_chain": false,
+    "probe_pipeline": "one-shot-bufferize{bufferize-function-boundaries}"
+  },
+  "separation_probe": {
+    "argv": [
+      "/Users/brian/dev/mlir-memattr/build/bin/prediction-opt",
+      "-",
+      "-one-shot-bufferize",
+      "-o",
+      "-"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "prediction-opt: cannot run when an argument mentions bufferization.\nMust never share pass with One-Shot Bufferization\n"
+  },
+  "separation_probe_control": {
+    "argv": [
+      "/Users/brian/dev/llvm-project/build/bin/mlir-opt",
+      "-",
+      "-one-shot-bufferize",
+      "-o",
+      "-"
+    ],
+    "exit_code": 0,
+    "stdout": "module {\n}\n\n",
+    "stderr": ""
+  }
+}

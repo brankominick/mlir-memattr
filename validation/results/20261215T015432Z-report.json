@@ -1,0 +1,850 @@
+{
+  "schema": "validation.report/v1",
+  "timestamp_utc": "20261215T015432Z",
+  "runs": [
+    "20261215T015432Z-dynamic_unsupported-default",
+    "20261215T015432Z-dynamic_unsupported-identity",
+    "20261215T015432Z-generic_transpose_add-default",
+    "20261215T015432Z-generic_transpose_add-identity",
+    "20261215T015432Z-matmul_plain-default",
+    "20261215T015432Z-matmul_plain-identity",
+    "20261215T015432Z-matmul_tiled_transposed-default",
+    "20261215T015432Z-matmul_tiled_transposed-identity",
+    "20261215T015432Z-matmul_transposed-default",
+    "20261215T015432Z-matmul_transposed-identity",
+    "20261215T015432Z-out_of_place_copy-default",
+    "20261215T015432Z-out_of_place_copy-identity",
+    "20261215T015432Z-rank_reduced_slice-default",
+    "20261215T015432Z-rank_reduced_slice-identity"
+  ],
+  "passed": true,
+  "gate": {
+    "1": {
+      "label": "prediction separate from the outcome",
+      "verdict": "PASS",
+      "checks": [
+        "outcome_sealed_during_prediction_run",
+        "outcome_sealed_during_prediction_run.negative_control",
+        "prediction_inputs_disjoint_from_outcome",
+        "prediction_inputs_disjoint_from_outcome.negative_control",
+        "prediction_read_only",
+        "prediction_read_only.negative_control",
+        "prediction_refuses_bufferization",
+        "prediction_refuses_bufferization.negative_control",
+        "prediction_separate_invocation",
+        "prediction_separate_invocation.negative_control"
+      ],
+      "failed": []
+    },
+    "2": {
+      "label": "outcome readouts present",
+      "verdict": "PASS",
+      "checks": [
+        "outcome_readouts_present",
+        "outcome_readouts_present.negative_control"
+      ],
+      "failed": []
+    },
+    "3": {
+      "label": "two outcome runs differ only by the delta and agree",
+      "verdict": "PASS",
+      "checks": [
+        "outcome_options_differ_only_by_delta",
+        "outcome_options_differ_only_by_delta.negative_control",
+        "outcome_runs_agree",
+        "outcome_runs_agree.negative_control"
+      ],
+      "failed": []
+    },
+    "4": {
+      "label": "operand join holds; a mis-join fails",
+      "verdict": "PASS",
+      "checks": [
+        "join_consistent",
+        "join_consistent.negative_control"
+      ],
+      "failed": []
+    },
+    "5": {
+      "label": "dynamic strides routed to indeterminate",
+      "verdict": "PASS",
+      "checks": [
+        "dynamic_stride_routing",
+        "dynamic_stride_routing.negative_control",
+        "batch: layouts_covered",
+        "batch: indeterminate_routing_demonstrated"
+      ],
+      "failed": []
+    },
+    "6": {
+      "label": "outcome reads the IR the prediction read",
+      "verdict": "PASS",
+      "checks": [
+        "pipeline_freeze",
+        "pipeline_freeze.negative_control"
+      ],
+      "failed": []
+    },
+    "7": {
+      "label": "no map-only prediction on sliced operands",
+      "verdict": "PASS",
+      "checks": [
+        "slice_operands_use_slice_chain",
+        "slice_operands_use_slice_chain.negative_control"
+      ],
+      "failed": []
+    },
+    "8": {
+      "label": "scored predictions agree with realized contiguity; no model-error",
+      "verdict": "PASS",
+      "checks": [
+        "prediction_matches_realized",
+        "prediction_matches_realized.negative_control"
+      ],
+      "failed": []
+    },
+    "9": {
+      "label": "attrib-opt agrees with prediction-opt and stock one-shot-bufferize",
+      "verdict": "PASS",
+      "checks": [
+        "attrib_opt_consistent",
+        "attrib_opt_consistent.negative_control"
+      ],
+      "failed": []
+    },
+    "expected": {
+      "label": "prediction equals hand-derived expectations",
+      "verdict": "PASS",
+      "checks": [
+        "prediction_matches_expected",
+        "prediction_matches_expected.negative_control"
+      ],
+      "failed": []
+    },
+    "pin": {
+      "label": "options.yaml and toolpaths.py share the LLVM pin",
+      "verdict": "PASS",
+      "checks": [
+        "pin_consistent",
+        "pin_consistent.negative_control"
+      ],
+      "failed": []
+    }
+  },
+  "batch_checks": [
+    {
+      "check": "layouts_covered",
+      "item": "5",
+      "verdict": "PASS",
+      "evidence": [
+        "layouts run: ['default', 'identity']; requested: ['default', 'identity']"
+      ],
+      "failures": []
+    },
+    {
+      "check": "indeterminate_routing_demonstrated",
+      "item": "5",
+      "verdict": "PASS",
+      "evidence": [
+        "14 operand(s) routed to indeterminate, 20 scored, of 36 joined"
+      ],
+      "failures": []
+    }
+  ],
+  "run_checks": {
+    "20261215T015432Z-dynamic_unsupported-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-dynamic_unsupported-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-generic_transpose_add-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-generic_transpose_add-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-matmul_plain-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-matmul_plain-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-matmul_tiled_transposed-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-matmul_tiled_transposed-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-matmul_transposed-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-matmul_transposed-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-out_of_place_copy-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-out_of_place_copy-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-rank_reduced_slice-default": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    },
+    "20261215T015432Z-rank_reduced_slice-identity": {
+      "passed": true,
+      "results": 32,
+      "failed": []
+    }
+  },
+  "indeterminate_fraction": {
+    "default": {
+      "indeterminate": 14,
+      "joined": 18
+    },
+    "identity": {
+      "indeterminate": 0,
+      "joined": 18
+    }
+  },
+  "operands": [
+    {
+      "run": "20261215T015432Z-dynamic_unsupported-default",
+      "kernel": "dynamic_unsupported.mlir",
+      "layout": "default",
+      "tag": "in_A_64xDyn",
+      "prediction_verdict": "unsupported-dynamic-shape",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x?xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-dynamic_unsupported-default",
+      "kernel": "dynamic_unsupported.mlir",
+      "layout": "default",
+      "tag": "out_C_64xDyn",
+      "prediction_verdict": "unsupported-dynamic-shape",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x?xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-dynamic_unsupported-identity",
+      "kernel": "dynamic_unsupported.mlir",
+      "layout": "identity",
+      "tag": "in_A_64xDyn",
+      "prediction_verdict": "unsupported-dynamic-shape",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x?xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-dynamic_unsupported-identity",
+      "kernel": "dynamic_unsupported.mlir",
+      "layout": "identity",
+      "tag": "out_C_64xDyn",
+      "prediction_verdict": "unsupported-dynamic-shape",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x?xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-generic_transpose_add-default",
+      "kernel": "generic_transpose_add.mlir",
+      "layout": "default",
+      "tag": "in_A_96x64",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<96x64xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-generic_transpose_add-default",
+      "kernel": "generic_transpose_add.mlir",
+      "layout": "default",
+      "tag": "in_B_64x96",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<64x96xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-generic_transpose_add-default",
+      "kernel": "generic_transpose_add.mlir",
+      "layout": "default",
+      "tag": "out_C_64x96",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<64x96xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-generic_transpose_add-identity",
+      "kernel": "generic_transpose_add.mlir",
+      "layout": "identity",
+      "tag": "in_A_96x64",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<96x64xf32>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 64,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-generic_transpose_add-identity",
+      "kernel": "generic_transpose_add.mlir",
+      "layout": "identity",
+      "tag": "in_B_64x96",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<64x96xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-generic_transpose_add-identity",
+      "kernel": "generic_transpose_add.mlir",
+      "layout": "identity",
+      "tag": "out_C_64x96",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<64x96xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_plain-default",
+      "kernel": "matmul_plain.mlir",
+      "layout": "default",
+      "tag": "lhs_A_64x128",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<64x128xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_plain-default",
+      "kernel": "matmul_plain.mlir",
+      "layout": "default",
+      "tag": "rhs_B_128x96",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 96,
+      "outcome_type": "memref<128x96xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-matmul_plain-default",
+      "kernel": "matmul_plain.mlir",
+      "layout": "default",
+      "tag": "out_C_64x96",
+      "prediction_verdict": "invariant",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x96xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "invariant",
+      "realized_coeff": 0,
+      "layout_informative": false,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_plain-identity",
+      "kernel": "matmul_plain.mlir",
+      "layout": "identity",
+      "tag": "lhs_A_64x128",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<64x128xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_plain-identity",
+      "kernel": "matmul_plain.mlir",
+      "layout": "identity",
+      "tag": "rhs_B_128x96",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 96,
+      "outcome_type": "memref<128x96xf32>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 96,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-matmul_plain-identity",
+      "kernel": "matmul_plain.mlir",
+      "layout": "identity",
+      "tag": "out_C_64x96",
+      "prediction_verdict": "invariant",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x96xf32>",
+      "realized_verdict": "invariant",
+      "realized_coeff": 0,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_tiled_transposed-default",
+      "kernel": "matmul_tiled_transposed.mlir",
+      "layout": "default",
+      "tag": "tile.lhsT_128x16",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<128x16xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-matmul_tiled_transposed-default",
+      "kernel": "matmul_tiled_transposed.mlir",
+      "layout": "default",
+      "tag": "tile.rhs_128x24",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 96,
+      "outcome_type": "memref<128x24xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-matmul_tiled_transposed-default",
+      "kernel": "matmul_tiled_transposed.mlir",
+      "layout": "default",
+      "tag": "tile.out_16x24",
+      "prediction_verdict": "invariant",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<16x24xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "invariant",
+      "realized_coeff": 0,
+      "layout_informative": false,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_tiled_transposed-identity",
+      "kernel": "matmul_tiled_transposed.mlir",
+      "layout": "identity",
+      "tag": "tile.lhsT_128x16",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<128x16xf32, strided<[64, 1], offset: ?>>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 64,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-matmul_tiled_transposed-identity",
+      "kernel": "matmul_tiled_transposed.mlir",
+      "layout": "identity",
+      "tag": "tile.rhs_128x24",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 96,
+      "outcome_type": "memref<128x24xf32, strided<[96, 1], offset: ?>>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 96,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-matmul_tiled_transposed-identity",
+      "kernel": "matmul_tiled_transposed.mlir",
+      "layout": "identity",
+      "tag": "tile.out_16x24",
+      "prediction_verdict": "invariant",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<16x24xf32, strided<[96, 1], offset: ?>>",
+      "realized_verdict": "invariant",
+      "realized_coeff": 0,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_transposed-default",
+      "kernel": "matmul_transposed.mlir",
+      "layout": "default",
+      "tag": "lhs_At_128x64",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<128x64xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-matmul_transposed-default",
+      "kernel": "matmul_transposed.mlir",
+      "layout": "default",
+      "tag": "rhs_B_128x96",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 96,
+      "outcome_type": "memref<128x96xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-matmul_transposed-default",
+      "kernel": "matmul_transposed.mlir",
+      "layout": "default",
+      "tag": "out_C_64x96",
+      "prediction_verdict": "invariant",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x96xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "invariant",
+      "realized_coeff": 0,
+      "layout_informative": false,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-matmul_transposed-identity",
+      "kernel": "matmul_transposed.mlir",
+      "layout": "identity",
+      "tag": "lhs_At_128x64",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<128x64xf32>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 64,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-matmul_transposed-identity",
+      "kernel": "matmul_transposed.mlir",
+      "layout": "identity",
+      "tag": "rhs_B_128x96",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 96,
+      "outcome_type": "memref<128x96xf32>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 96,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-matmul_transposed-identity",
+      "kernel": "matmul_transposed.mlir",
+      "layout": "identity",
+      "tag": "out_C_64x96",
+      "prediction_verdict": "invariant",
+      "prediction_coeff": 0,
+      "outcome_type": "memref<64x96xf32>",
+      "realized_verdict": "invariant",
+      "realized_coeff": 0,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-out_of_place_copy-default",
+      "kernel": "out_of_place_copy.mlir",
+      "layout": "default",
+      "tag": "in_A_16x32",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<16x32xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-out_of_place_copy-default",
+      "kernel": "out_of_place_copy.mlir",
+      "layout": "default",
+      "tag": "out_C_32x16",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 16,
+      "outcome_type": "memref<32x16xf32>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 16,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "new-buffer",
+      "full_buffer": "new-buffer",
+      "resolution": "inserted-copy"
+    },
+    {
+      "run": "20261215T015432Z-out_of_place_copy-identity",
+      "kernel": "out_of_place_copy.mlir",
+      "layout": "identity",
+      "tag": "in_A_16x32",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<16x32xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-out_of_place_copy-identity",
+      "kernel": "out_of_place_copy.mlir",
+      "layout": "identity",
+      "tag": "out_C_32x16",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 16,
+      "outcome_type": "memref<32x16xf32>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 16,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "new-buffer",
+      "full_buffer": "new-buffer",
+      "resolution": "inserted-copy"
+    },
+    {
+      "run": "20261215T015432Z-rank_reduced_slice-default",
+      "kernel": "rank_reduced_slice.mlir",
+      "layout": "default",
+      "tag": "slice_A_4x32",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<4x32xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "indeterminate"
+    },
+    {
+      "run": "20261215T015432Z-rank_reduced_slice-default",
+      "kernel": "rank_reduced_slice.mlir",
+      "layout": "default",
+      "tag": "out_C_4x32",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<4x32xf32, strided<[?, ?], offset: ?>>",
+      "realized_verdict": "indeterminate",
+      "realized_coeff": null,
+      "layout_informative": false,
+      "coeff_agrees": null,
+      "verdict_agrees": null,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    },
+    {
+      "run": "20261215T015432Z-rank_reduced_slice-identity",
+      "kernel": "rank_reduced_slice.mlir",
+      "layout": "identity",
+      "tag": "slice_A_4x32",
+      "prediction_verdict": "non-contiguous",
+      "prediction_coeff": 64,
+      "outcome_type": "memref<4x32xf32, strided<[2048, 64], offset: 5>>",
+      "realized_verdict": "non-contiguous",
+      "realized_coeff": 64,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": "map-carried"
+    },
+    {
+      "run": "20261215T015432Z-rank_reduced_slice-identity",
+      "kernel": "rank_reduced_slice.mlir",
+      "layout": "identity",
+      "tag": "out_C_4x32",
+      "prediction_verdict": "contiguous",
+      "prediction_coeff": 1,
+      "outcome_type": "memref<4x32xf32>",
+      "realized_verdict": "contiguous",
+      "realized_coeff": 1,
+      "layout_informative": true,
+      "coeff_agrees": true,
+      "verdict_agrees": true,
+      "analysis_only_buffer": "argument",
+      "full_buffer": "argument",
+      "resolution": null
+    }
+  ]
+}

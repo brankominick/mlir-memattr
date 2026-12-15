@@ -1,0 +1,124 @@
+{
+  "assumed_layout": "row-major-identity",
+  "assumed_layout_note": "Contiguity = layout o indexing_map. At Linalg-on-tensors only the indexing map exists; the assumed layout is an assumption, not a measurement. Verdicts are valid conditional on the bufferizer choosing this layout.",
+  "follow_slice_chain": true,
+  "input": "<stdin-or-file>",
+  "ops": [
+    {
+      "innermost_dim": 2,
+      "innermost_is_reduction": true,
+      "iterator_types": [
+        "parallel",
+        "parallel",
+        "reduction"
+      ],
+      "loc": "loc(\"matmul_tiled_transposed.mm\")",
+      "num_loops": 3,
+      "op_name": "linalg.matmul",
+      "operands": [
+        {
+          "assumed_strides": [
+            64,
+            1
+          ],
+          "chain_depth": 1,
+          "indexing_map": "(d0, d1, d2) -> (d2, d0)",
+          "innermost_coeff": 64,
+          "iteration_coeffs": [
+            1,
+            0,
+            64
+          ],
+          "layout_source": "slice-chain-root",
+          "offset_expr": "1*d0 + 64*d2",
+          "operand_number": 0,
+          "role": "ins",
+          "root_shape": [
+            128,
+            64
+          ],
+          "shape": [
+            128,
+            16
+          ],
+          "tag": "tile.lhsT_128x16",
+          "verdict": "non-contiguous"
+        },
+        {
+          "assumed_strides": [
+            96,
+            1
+          ],
+          "chain_depth": 1,
+          "indexing_map": "(d0, d1, d2) -> (d2, d1)",
+          "innermost_coeff": 96,
+          "iteration_coeffs": [
+            0,
+            1,
+            96
+          ],
+          "layout_source": "slice-chain-root",
+          "offset_expr": "1*d1 + 96*d2",
+          "operand_number": 1,
+          "role": "ins",
+          "root_shape": [
+            128,
+            96
+          ],
+          "shape": [
+            128,
+            24
+          ],
+          "tag": "tile.rhs_128x24",
+          "verdict": "non-contiguous"
+        },
+        {
+          "assumed_strides": [
+            96,
+            1
+          ],
+          "chain_depth": 1,
+          "indexing_map": "(d0, d1, d2) -> (d0, d1)",
+          "innermost_coeff": 0,
+          "iteration_coeffs": [
+            96,
+            1,
+            0
+          ],
+          "layout_source": "slice-chain-root",
+          "offset_expr": "96*d0 + 1*d1",
+          "operand_number": 2,
+          "role": "outs",
+          "root_shape": [
+            64,
+            96
+          ],
+          "shape": [
+            16,
+            24
+          ],
+          "tag": "tile.out_16x24",
+          "verdict": "invariant"
+        }
+      ],
+      "soda_baseline": {
+        "citation": "Agostini et al., ICCAD 2022, section 3.1",
+        "counted_ops": [
+          "arith.mulf",
+          "arith.addf"
+        ],
+        "formula": "A = innermost_arith_ops * product(loop_extents)",
+        "innermost_arith_ops": 2,
+        "intensity": 98304,
+        "loop_extents": [
+          16,
+          24,
+          128
+        ],
+        "memory_term": null,
+        "num_loops": 3
+      }
+    }
+  ],
+  "schema": "prediction.snapshot/v2"
+}

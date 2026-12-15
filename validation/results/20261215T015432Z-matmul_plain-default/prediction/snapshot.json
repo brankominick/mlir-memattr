@@ -1,0 +1,105 @@
+{
+  "assumed_layout": "row-major-identity",
+  "assumed_layout_note": "Contiguity = layout o indexing_map. At Linalg-on-tensors only the indexing map exists; the assumed layout is an assumption, not a measurement. Verdicts are valid conditional on the bufferizer choosing this layout.",
+  "input": "<stdin-or-file>",
+  "ops": [
+    {
+      "innermost_dim": 2,
+      "innermost_is_reduction": true,
+      "iterator_types": [
+        "parallel",
+        "parallel",
+        "reduction"
+      ],
+      "loc": "loc(\"matmul_plain.mm\")",
+      "num_loops": 3,
+      "op_name": "linalg.matmul",
+      "operands": [
+        {
+          "assumed_strides": [
+            128,
+            1
+          ],
+          "indexing_map": "(d0, d1, d2) -> (d0, d2)",
+          "innermost_coeff": 1,
+          "iteration_coeffs": [
+            128,
+            0,
+            1
+          ],
+          "offset_expr": "128*d0 + 1*d2",
+          "operand_number": 0,
+          "role": "ins",
+          "shape": [
+            64,
+            128
+          ],
+          "tag": "lhs_A_64x128",
+          "verdict": "contiguous"
+        },
+        {
+          "assumed_strides": [
+            96,
+            1
+          ],
+          "indexing_map": "(d0, d1, d2) -> (d2, d1)",
+          "innermost_coeff": 96,
+          "iteration_coeffs": [
+            0,
+            1,
+            96
+          ],
+          "offset_expr": "1*d1 + 96*d2",
+          "operand_number": 1,
+          "role": "ins",
+          "shape": [
+            128,
+            96
+          ],
+          "tag": "rhs_B_128x96",
+          "verdict": "non-contiguous"
+        },
+        {
+          "assumed_strides": [
+            96,
+            1
+          ],
+          "indexing_map": "(d0, d1, d2) -> (d0, d1)",
+          "innermost_coeff": 0,
+          "iteration_coeffs": [
+            96,
+            1,
+            0
+          ],
+          "offset_expr": "96*d0 + 1*d1",
+          "operand_number": 2,
+          "role": "outs",
+          "shape": [
+            64,
+            96
+          ],
+          "tag": "out_C_64x96",
+          "verdict": "invariant"
+        }
+      ],
+      "soda_baseline": {
+        "citation": "Agostini et al., ICCAD 2022, section 3.1",
+        "counted_ops": [
+          "arith.mulf",
+          "arith.addf"
+        ],
+        "formula": "A = innermost_arith_ops * product(loop_extents)",
+        "innermost_arith_ops": 2,
+        "intensity": 1572864,
+        "loop_extents": [
+          64,
+          96,
+          128
+        ],
+        "memory_term": null,
+        "num_loops": 3
+      }
+    }
+  ],
+  "schema": "prediction.snapshot/v1"
+}
